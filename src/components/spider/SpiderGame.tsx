@@ -123,7 +123,6 @@ function CardDealerDisplay({ dealsLeft, onDeal, canDeal }: { dealsLeft: number; 
                         <CardDown
                             icon={spider}
                             i={i}
-                            darker={!canDeal}
                             onClick={() => i === dealsLeft - 1 ? onDeal() : undefined}
                             style={{
                                 width: CARD_STYLE.width,
@@ -362,7 +361,7 @@ export default function SpiderGame() {
             </div>
 
             {isAutoCompletable && (
-                <Button variant='outline' size='lg' className='absolute right-20 bottom-20 mx-auto' onClick={() => {
+                <Button size='lg' className='absolute right-20 bottom-20 mx-auto' onClick={() => {
                     const moves = computeAutocompleteMoves(state);
                     let s = state;
                     setHistory(h => [...h, s]);

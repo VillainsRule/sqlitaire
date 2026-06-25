@@ -531,7 +531,7 @@ export default function KlondikeGame() {
             </div>
 
             {canAutoComplete(state) && !isWon(state) && (
-                <Button variant='outline' size='lg' className='absolute right-20 bottom-20 mx-auto' onClick={() => {
+                <Button size='lg' className='absolute right-20 bottom-20 mx-auto' onClick={() => {
                     let s = state;
                     setHistory(h => [...h, s]);
                     let next = autoCompleteStep(s);

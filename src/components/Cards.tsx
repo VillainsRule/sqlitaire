@@ -31,18 +31,18 @@ export function CardFace({ card }: { card: Card }) {
     );
 }
 
-export function CardBack({ icon: PassedIcon, darker }: { icon: IconNode | React.ForwardRefExoticComponent<Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>>; darker?: boolean }) {
+export function CardBack({ icon: PassedIcon }: { icon: IconNode | React.ForwardRefExoticComponent<Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>> }) {
     return (
-        <div className={`w-full h-full flex items-center justify-center rounded bg-yellow-600 border border-yellow-500 ${darker ? 'opacity-50' : ''}`}>
+        <div className='w-full h-full flex items-center justify-center rounded bg-yellow-600 border border-yellow-500'>
             {PassedIcon instanceof Function ? <PassedIcon size={32} /> : <Icon iconNode={PassedIcon} className='w-10 h-10 text-white' />}
         </div>
     );
 }
 
-export function CardDown({ i, onClick, style, darker, icon }: { i: number; onClick?: () => void; style: React.CSSProperties; darker?: boolean; icon: IconNode }) {
+export function CardDown({ i, onClick, style, icon }: { i: number; onClick?: () => void; style: React.CSSProperties; icon: IconNode }) {
     return (
         <div key={i} className='absolute' style={style} onClick={onClick}>
-            <CardBack icon={icon} darker={darker} />
+            <CardBack icon={icon} />
         </div>
     );
 }
