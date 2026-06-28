@@ -5,7 +5,7 @@
         "build": "bunx --bun vite build",
         "offline": "bun run build && bunx --bun vite preview",
         "deploy": "wrangler pages deploy --commit-dirty=true",
-        "prod": "bun run build && bun run deploy"
+        "prod": "bun run build && bun run deploy && quik purge sqlitaire.villainsrule.xyz"
     },
     "dependencies": {
         "@lucide/lab": "^0.1.2",
