@@ -9,6 +9,8 @@ import KlondikeGame from './components/klondike/KlondikeGame';
 
 import './index.css'
 
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+
 function Landing() {
     const navigate = useNavigate();
 
