@@ -144,7 +144,7 @@ function CompletedCardDisplay({ setsCompleted }: { setsCompleted: Card['suit'][]
     return (
         <div className='flex gap-1 h-28 bg-white/20 rounded-sm w-72'>
             {setsCompleted.map((suit, i) => (
-                <div key={i} className='rounded border bg-white border-gray-300 shadow-md not-first:-ml-12' style={CARD_STYLE}>
+                <div key={i} className='rounded border bg-white border-gray-300 shadow-md not-first:-ml-12' style={{ width: CARD_STYLE.width }}>
                     <CardFace card={{ suit, rank: 1, faceUp: true }} />
                 </div>
             ))}

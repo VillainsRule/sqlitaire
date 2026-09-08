@@ -34,7 +34,7 @@ export function CardFace({ card }: { card: Card }) {
 export function CardBack({ icon: PassedIcon }: { icon: IconNode | React.ForwardRefExoticComponent<Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>> }) {
     return (
         <div className='w-full h-full flex items-center justify-center rounded bg-yellow-600 border border-yellow-500'>
-            {PassedIcon instanceof Function ? <PassedIcon size={32} /> : <Icon iconNode={PassedIcon} className='w-10 h-10 text-white' />}
+            {!Array.isArray(PassedIcon) ? <PassedIcon size={32} /> : <Icon iconNode={PassedIcon} className='w-10 h-10 text-white' />}
         </div>
     );
 }
