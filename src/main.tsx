@@ -17,7 +17,7 @@ function Landing() {
     return (
         <div className='flex flex-col gap-1.5 w-full h-screen justify-center items-center'>
             <h1 className='text-7xl font-extrabold tracking-tight text-primary drop-shadow-sm'>sqlitaire</h1>
-            <h2 className='text-2xl'>a solitaire game collection</h2>
+            <h2 className='text-2xl text-center'>a solitaire game collection</h2>
             <div className='flex flex-col gap-2'>
                 <Button variant='outline' className='w-72' onClick={() => navigate('/spider')}>Spider Solitare</Button>
                 <Button variant='outline' className='w-72' onClick={() => navigate('/klondike')}>Klondike Solitare</Button>
