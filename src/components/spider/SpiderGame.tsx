@@ -259,11 +259,28 @@ export default function SpiderGame() {
         if (!moved && tapToMove) {
             setDrag(null);
             if (isSelectable(state.piles[drag.fromPile], drag.fromIdx)) {
+                const movingCard = state.piles[drag.fromPile][drag.fromIdx];
+                const isRed = (suit: string) => suit === 'hearts' || suit === 'diamonds';
                 const validTargets = state.piles
                     .map((_, i) => i)
                     .filter(i => i !== drag.fromPile && applyMove(state, drag.fromPile, drag.fromIdx, i) !== null);
 
-                if (validTargets.length === 1) commit(applyMove(state, drag.fromPile, drag.fromIdx, validTargets[0])!);
+                const passOf = (i: number) => {
+                    const pile = state.piles[i];
+                    if (pile.length === 0) return 4;
+                    const top = pile[pile.length - 1];
+                    if (top.suit === movingCard.suit) return 1;
+                    if (isRed(top.suit) === isRed(movingCard.suit)) return 2;
+                    return 3;
+                };
+
+                for (let pass = 1; pass <= 4; pass++) {
+                    const candidates = validTargets.filter(i => passOf(i) === pass);
+                    if (!candidates.length) continue;
+                    const best = candidates.reduce((a, b) => Math.abs(b - drag.fromPile) < Math.abs(a - drag.fromPile) ? b : a);
+                    commit(applyMove(state, drag.fromPile, drag.fromIdx, best)!);
+                    break;
+                }
             }
             return;
         }
