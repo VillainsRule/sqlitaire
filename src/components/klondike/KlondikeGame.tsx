@@ -2,6 +2,8 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 
 import { CircleQuestionMark, Club, Plus, Settings, Undo2 } from 'lucide-react';
 
+import { cn } from 'cn';
+
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
@@ -25,8 +27,6 @@ import {
 } from './KlondikeController';
 
 import { suitSymbol } from '../Cards';
-
-import { cn } from '@/lib/utils';
 
 type DragSource = {
     kind: 'tableau';
