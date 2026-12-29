@@ -2,11 +2,11 @@ import { defineConfig } from 'vite'
 
 import path from 'node:path'
 
-import react from '@vitejs/plugin-react'
+import preact from '@preact/preset-vite'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-    plugins: [react(), tailwindcss()],
+    plugins: [preact(), tailwindcss()],
 
     resolve: {
         alias: {
@@ -22,9 +22,9 @@ export default defineConfig({
         target: 'esnext',
         rollupOptions: {
             output: {
-                chunkFileNames: 'a/[hash].[name].js',
-                entryFileNames: 'a/[hash].[name].js',
-                assetFileNames: 'a/[hash].[name][extname]'
+                chunkFileNames: 'a/[hash].js',
+                entryFileNames: 'a/[hash].js',
+                assetFileNames: 'a/[hash][extname]'
             }
         }
     }
